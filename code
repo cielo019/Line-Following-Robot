@@ -1,0 +1,101 @@
+ // Pin definitions for L298N motor driver
+ #define LEFT_MOTOR_IN1 4
+ #define LEFT_MOTOR_IN2 3
+ #define LEFT_MOTOR_PWM 10
+ #define RIGHT_MOTOR_IN1 5
+ #define RIGHT_MOTOR_IN2 6
+ #define RIGHT_MOTOR_PWM 11
+ // IR sensor pins
+ #define LEFT_SENSOR_PIN 8  // Left sensor on pin 9
+ #define CENTER_SENSOR_PIN 12 // Center sensor on pin 10
+ #define RIGHT_SENSOR_PIN 7 // Right sensor on pin 11
+ int leftSensorValue, centerSensorValue, rightSensorValue;
+ int baseSpeed = 250;   // Base speed of the motors
+ int del = 0;
+ void setup() {
+ pinMode(LEFT_SENSOR_PIN, INPUT);
+ pinMode(CENTER_SENSOR_PIN, INPUT); 
+pinMode(RIGHT_SENSOR_PIN, INPUT);
+ pinMode(LEFT_MOTOR_IN1, OUTPUT);
+ pinMode(LEFT_MOTOR_IN2, OUTPUT);
+ pinMode(LEFT_MOTOR_PWM, OUTPUT);
+ pinMode(RIGHT_MOTOR_IN1, OUTPUT);
+ pinMode(RIGHT_MOTOR_IN2, OUTPUT);
+ pinMode(RIGHT_MOTOR_PWM, OUTPUT);
+ }
+ void loop() {
+ // Read digital values from the sensors
+ leftSensorValue = digitalRead(LEFT_SENSOR_PIN);
+ centerSensorValue = digitalRead(CENTER_SENSOR_PIN); 
+rightSensorValue = digitalRead(RIGHT_SENSOR_PIN);
+ // Sensor logic for turning, straight movement, and stopping
+ if ((leftSensorValue == HIGH && centerSensorValue == HIGH) && rightSensorValue == LOW) {
+ // Line detected on the right (black), turn left
+ turnLeft();
+ } else if (leftSensorValue == LOW && (centerSensorValue == HIGH && rightSensorValue == HIGH)) {
+ // Line detected on the left (black), turn right
+ turnRight();
+ } else if (centerSensorValue == HIGH && leftSensorValue == LOW && rightSensorValue == LOW) {
+ // Line detected by center sensor (black), go straight
+ goStraight();
+ } else if (leftSensorValue == HIGH && centerSensorValue == HIGH && rightSensorValue == HIGH) {
+ // All sensors detect the line (black), go straight (useful when the line is very thick)
+ }
+void goStraight() { delay(del); analogWrite(LEFT_MOTOR_PWM,
+ baseSpeed); digitalWrite(LEFT_MOTOR_IN1, HIGH);
+ digitalWrite(LEFT_MOTOR_IN2, LOW);
+ analogWrite(RIGHT_MOTOR_PWM, baseSpeed);
+ digitalWrite(RIGHT_MOTOR_IN1, HIGH);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW); } void turnLeft() { delay(del);
+ analogWrite(LEFT_MOTOR_PWM, 0); digitalWrite(LEFT_MOTOR_IN1,
+ LOW); digitalWrite(LEFT_MOTOR_IN2, LOW);
+ analogWrite(RIGHT_MOTOR_PWM, baseSpeed);
+ digitalWrite(RIGHT_MOTOR_IN1, HIGH);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW); } void turnRight() { delay(del);
+ analogWrite(RIGHT_MOTOR_PWM, 0);
+ digitalWrite(RIGHT_MOTOR_IN1, LOW);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW);
+ analogWrite(LEFT_MOTOR_PWM, baseSpeed);
+ digitalWrite(LEFT_MOTOR_IN1, HIGH); digitalWrite(LEFT_MOTOR_IN2,
+ LOW); } void stopRobot() { delay(del);
+ analogWrite(LEFT_MOTOR_PWM, 0); digitalWrite(LEFT_MOTOR_IN1,
+ LOW); digitalWrite(LEFT_MOTOR_IN2, LOW);
+ analogWrite(RIGHT_MOTOR_PWM, 0);
+ digitalWrite(RIGHT_MOTOR_IN1, LOW);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW); }
+ void goStraight() {
+ delay(del);
+ analogWrite(LEFT_MOTOR_PWM, baseSpeed);
+ digitalWrite(LEFT_MOTOR_IN1, HIGH);
+ digitalWrite(LEFT_MOTOR_IN2, LOW);
+ analogWrite(RIGHT_MOTOR_PWM, baseSpeed);
+ digitalWrite(RIGHT_MOTOR_IN1, HIGH);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW);
+ }
+ void turnLeft() {
+ delay(del);
+ analogWrite(LEFT_MOTOR_PWM, 0);
+ digitalWrite(LEFT_MOTOR_IN1, LOW);
+ digitalWrite(LEFT_MOTOR_IN2, LOW);
+ analogWrite(RIGHT_MOTOR_PWM, baseSpeed);
+ digitalWrite(RIGHT_MOTOR_IN1, HIGH);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW);
+ }
+ void turnRight() {
+ delay(del);
+ analogWrite(RIGHT_MOTOR_PWM, 0);
+ digitalWrite(RIGHT_MOTOR_IN1, LOW);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW);
+ analogWrite(LEFT_MOTOR_PWM, baseSpeed);
+ digitalWrite(LEFT_MOTOR_IN1, HIGH);
+ digitalWrite(LEFT_MOTOR_IN2, LOW);
+ }
+ void stopRobot() {
+ delay(del);
+ analogWrite(LEFT_MOTOR_PWM, 0);
+ digitalWrite(LEFT_MOTOR_IN1, LOW);
+ digitalWrite(LEFT_MOTOR_IN2, LOW);
+ analogWrite(RIGHT_MOTOR_PWM, 0);
+ digitalWrite(RIGHT_MOTOR_IN1, LOW);
+ digitalWrite(RIGHT_MOTOR_IN2, LOW);
+ }
